@@ -23,11 +23,12 @@ class Main {
         HttpClient client = HttpClient.newHttpClient();
 
         String api = "https://pokeapi.co/api/v2/pokemon/";
+        String caminho = ("pokemons.txt");
         String[] nomes = new String[1025];
-        
+
         for (int i = 1; i <= nomes.length; i++) {
             api = "https://pokeapi.co/api/v2/pokemon/" + i;
-            System.out.println(api);
+            // System.out.println(api);
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(api))
                     .GET()
@@ -50,7 +51,7 @@ class Main {
                 System.err.println("Request was interrupted");
             }
 
-            nomes[i-1] = pokemon.name;
+            nomes[i - 1] = pokemon.name;
 
             switch (i) {
                 case 256:
@@ -70,42 +71,37 @@ class Main {
             }
         }
 
-        String caminho = ("pokemons.txt");
-
-        System.out.println("o caminho é: " + caminho);
-
+        // Criar o arquivo pokemons.txt
         CriarArquivo(nomes, caminho, nomes.length);
-
-
-
-        // System.out.println(nomes[637]);
-
-        // List<PokeList> pokelist;
 
         // Debug
         // System.out.println("ID: " + pokemon.id + "\nNome: " + pokemon.name);
         // System.out.println(pokemon.sprites.front_default);
     }
 
-    public static void CriarArquivo(String nomes[], String caminho, int n) {
-        System.out.println("Começou a criar o arquivo");
-        try(BufferedWriter writer = new BufferedWriter(new FileWriter(caminho))) {
-            for(int i=0; i < n; i++) {
-                if(i < n-1) writer.write(nomes[i] + "\n");
-                else writer.write(nomes[i]);
-            }
-            System.out.println("Arquivo criado com sucesso. Nome do arquivo: " + caminho);
-        } catch(IOException e) {
-            System.err.println("Erro na escrita: " + e.getMessage());
-        }
-    }
-
+    
     public record PokemonDTO(int id, String name, int height, int weight, Sprites sprites) {
     }
-
+    
     public record Sprites(String front_default) {
     }
 
     public record PokeList(String name, int id) {
     }
 }
+
+/* Não é mais usado
+    public static void CriarArquivo(String nomes[], String caminho, int n) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(caminho))) {
+            for (int i = 0; i < n; i++) {
+                if (i < n - 1)
+                writer.write(nomes[i] + "\n");
+                else
+                    writer.write(nomes[i]);
+            }
+            System.out.println("Arquivo criado com sucesso. Nome do arquivo: " + caminho);
+        } catch (IOException e) {
+            System.err.println("Erro na escrita: " + e.getMessage());
+        }
+    }
+*/
